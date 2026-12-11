@@ -1,119 +1,207 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  Sparkles,
+  SlidersHorizontal,
+  BarChart3,
+  Zap,
+  ShieldCheck,
+  Cpu,
+  Check,
+  ArrowUpRight
+} from "lucide-react";
+
+const servicesList = [
+  {
+    title: "AI Resume Generator",
+    tag: "Generation",
+    icon: Sparkles,
+    desc: "Instantly generate a professional resume using advanced AI models trained on thousands of hiring patterns.",
+    bullets: [
+      "Smart formatting & layout optimization",
+      "ATS-friendly keyword integration",
+      "Multiple resume styles"
+    ]
+  },
+  {
+    title: "Smart Resume Editor",
+    tag: "Customization",
+    icon: SlidersHorizontal,
+    desc: "Edit every element of your resume with an intuitive interface powered by real-time improvement suggestions.",
+    bullets: [
+      "Structured section editing",
+      "AI writing enhancements",
+      "Auto-grammar optimization"
+    ]
+  },
+  {
+    title: "Resume Analytics",
+    tag: "Diagnostics",
+    icon: BarChart3,
+    desc: "Get insights about how your resume performs, what’s missing, and how to boost your hiring chances.",
+    bullets: [
+      "ATS score breakdown",
+      "Keyword match analysis",
+      "Improvement suggestions"
+    ]
+  }
+];
+
+const platformBenefits = [
+  {
+    title: "Ultra-fast",
+    icon: Zap,
+    desc: "Generate a complete, structured resume draft in seconds."
+  },
+  {
+    title: "ATS-optimized",
+    icon: ShieldCheck,
+    desc: "Ensures your resume passes modern ATS scanning systems."
+  },
+  {
+    title: "AI-enhanced",
+    icon: Cpu,
+    desc: "AI refines your writing and elevates professional clarity."
+  }
+];
 
 function Services() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-white py-24 px-6">
-      
-      {/* Header */}
-      <h1 className="text-center text-5xl font-extrabold bg-gradient-to-r from-purple-400 to-fuchsia-500 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(168,85,247,0.6)]">
-        Our Services
-      </h1>
+    <div className="min-h-screen bg-[#08080a] text-[#aeaac0] font-body-system overflow-hidden selection:bg-[#ab8ff1] selection:text-[#08080a]">
+      {/* ================= HERO HEADER ================= */}
+      <section className="relative py-24 px-5 border-b border-[#aeaac0]/15">
+        <div
+          className="pointer-events-none absolute left-1/2 bottom-[-120px] -translate-x-1/2 w-[760px] h-[360px] rounded-full blur-[130px] opacity-35"
+          style={{
+            background: "radial-gradient(circle, rgb(142, 108, 228), rgb(114, 79, 201) 55%, transparent 80%)"
+          }}
+        />
 
-      <p className="text-center text-gray-400 mt-4 max-w-3xl mx-auto text-lg">
-        Empower your career journey with our cutting-edge, AI-driven resume tools.
-        Designed for modern job seekers aiming for excellence, speed, and ATS-friendly results.
-      </p>
+        <div className="relative z-10 max-w-[1200px] mx-auto text-center flex flex-col items-center">
+          <div className="inline-flex items-center gap-2.5 bg-[#08080a] border border-[#aeaac0]/40 rounded-[3px] px-[10px] py-[5px] text-[13px] font-medium text-[#aeaac0] tracking-[-0.01em] mb-7">
+            <span className="w-1 h-1 rounded-full bg-[#ab8ff1]" />
+            <span>Quantum Catalyst • Services</span>
+          </div>
 
-      {/* Grid Section */}
-      <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto mt-16">
-        
-        {/* SERVICE 1 */}
-        <div className="p-8 bg-[#111113] rounded-2xl shadow-lg border border-purple-600/20 hover:border-purple-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(132,0,255,0.4)]">
-          <h3 className="text-2xl font-semibold text-purple-400">AI Resume Generator</h3>
-          <p className="mt-3 text-gray-400">
-            Instantly generate a professional resume using advanced AI models 
-            trained on thousands of hiring patterns.
+          <h1 className="font-display-grotesk font-medium text-[40px] sm:text-[54px] lg:text-[64px] leading-[0.99] tracking-[-0.063em] text-[#dad7de] max-w-3xl">
+            Our services
+          </h1>
+
+          <p className="mt-6 text-[16px] sm:text-[18px] leading-[1.4] tracking-[-0.01em] text-[#aeaac0] max-w-2xl">
+            Empower your career journey with AI-driven resume and placement tools designed for modern job seekers aiming for speed, clarity, and ATS-friendly results.
           </p>
-          <ul className="mt-4 space-y-2 text-gray-300 text-sm">
-            <li>• Smart formatting & layout optimization</li>
-            <li>• ATS-friendly keyword integration</li>
-            <li>• Multiple resume styles</li>
-          </ul>
         </div>
+      </section>
 
-        {/* SERVICE 2 */}
-        <div className="p-8 bg-[#111113] rounded-2xl shadow-lg border border-fuchsia-600/20 hover:border-fuchsia-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(244,63,94,0.4)]">
-          <h3 className="text-2xl font-semibold text-fuchsia-400">Smart Resume Editor</h3>
-          <p className="mt-3 text-gray-400">
-            Edit every element of your resume with an intuitive interface powered 
-            by real-time improvement suggestions.
-          </p>
-          <ul className="mt-4 space-y-2 text-gray-300 text-sm">
-            <li>• Drag-and-drop sections</li>
-            <li>• AI writing enhancements</li>
-            <li>• Auto-grammar optimization</li>
-          </ul>
+      {/* ================= SERVICES GRID ================= */}
+      <section className="py-[96px] px-5 bg-[#0d0d12] border-b border-[#aeaac0]/15">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="grid md:grid-cols-3 gap-[20px]">
+            {servicesList.map((service) => {
+              const IconComp = service.icon;
+              return (
+                <div
+                  key={service.title}
+                  className="bg-[#17171c] hover:bg-[#25252d] border border-[#aeaac0]/20 hover:border-[#aeaac0]/35 rounded-[10px] p-[30px] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-9 h-9 rounded-[3px] border border-[#aeaac0]/25 bg-[#0d0d12] flex items-center justify-center text-[#8b8e9c]">
+                        <IconComp className="w-4 h-4" strokeWidth={1.5} />
+                      </div>
+                      <span className="rounded-[3px] border border-[#aeaac0]/25 bg-[#08080a] px-[8px] py-[3px] text-[12px] font-medium text-[#8b8e9c]">
+                        {service.tag}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display-grotesk font-medium text-[26px] leading-[1] tracking-[-0.03em] text-[#dad7de]">
+                      {service.title}
+                    </h2>
+
+                    <p className="mt-3 text-[15px] leading-[1.4] tracking-[-0.01em] text-[#8b8e9c]">
+                      {service.desc}
+                    </p>
+                  </div>
+
+                  <ul className="mt-6 pt-5 border-t border-[#aeaac0]/10 space-y-2.5 text-[14px] text-[#aeaac0]">
+                    {service.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-center gap-2.5">
+                        <Check className="w-3.5 h-3.5 text-[#ab8ff1] shrink-0" strokeWidth={1.5} />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        {/* SERVICE 3 */}
-        <div className="p-8 bg-[#111113] rounded-2xl shadow-lg border border-blue-600/20 hover:border-blue-500/60 transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)]">
-          <h3 className="text-2xl font-semibold text-blue-400">Resume Analytics</h3>
-          <p className="mt-3 text-gray-400">
-            Get insights about how your resume performs, what’s missing, and how 
-            to boost your hiring chances.
-          </p>
-          <ul className="mt-4 space-y-2 text-gray-300 text-sm">
-            <li>• ATS score breakdown</li>
-            <li>• Keyword match analysis</li>
-            <li>• Improvement suggestions</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Additional Section */}
-      <div className="max-w-5xl mx-auto text-center mt-24">
-        <h2 className="text-4xl font-bold text-purple-300 drop-shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-          Why Choose Our Platform?
-        </h2>
-        <p className="text-gray-400 mt-3 max-w-3xl mx-auto text-lg">
-          We combine design, intelligence, and automation to give you a resume 
-          that stands out—whether you're a fresher, professional, or switching careers.
-        </p>
-
-        <div className="flex flex-col md:flex-row mt-12 gap-6 justify-center">
-          <div className="bg-[#131315] px-6 py-5 rounded-xl border border-purple-500/20 shadow-lg hover:shadow-[0_0_25px_rgba(147,51,234,0.35)] transition">
-            <h3 className="text-xl font-bold text-purple-400">⚡ Ultra-Fast</h3>
-            <p className="text-gray-400 mt-2">
-              Generate a complete resume in under 10 seconds.
+      {/* ================= WHY CHOOSE OUR PLATFORM ================= */}
+      <section className="py-[96px] px-5 bg-[#08080a] border-b border-[#aeaac0]/15">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
+            <h2 className="font-display-grotesk font-medium text-[36px] sm:text-[48px] leading-[1] tracking-[-0.04em] text-[#dad7de]">
+              Why choose our platform?
+            </h2>
+            <p className="text-[18px] leading-[1.4] tracking-[-0.01em] text-[#8b8e9c]">
+              We combine structure, intelligence, and automation to give you a resume that stands out—whether you&apos;re a fresher, experienced engineer, or switching roles.
             </p>
           </div>
 
-          <div className="bg-[#131315] px-6 py-5 rounded-xl border border-fuchsia-500/20 shadow-lg hover:shadow-[0_0_25px_rgba(244,63,94,0.35)] transition">
-            <h3 className="text-xl font-bold text-fuchsia-400">🎯 ATS-Optimized</h3>
-            <p className="text-gray-400 mt-2">
-              Ensures your resume passes modern ATS scanning systems.
-            </p>
-          </div>
-
-          <div className="bg-[#131315] px-6 py-5 rounded-xl border border-blue-500/20 shadow-lg hover:shadow-[0_0_25px_rgba(59,130,246,0.35)] transition">
-            <h3 className="text-xl font-bold text-blue-400">🤖 AI-Enhanced</h3>
-            <p className="text-gray-400 mt-2">
-              AI refines your writing and boosts professional tone.
-            </p>
+          <div className="grid md:grid-cols-3 gap-[20px]">
+            {platformBenefits.map((benefit) => {
+              const IconComp = benefit.icon;
+              return (
+                <div
+                  key={benefit.title}
+                  className="bg-[#17171c] border border-[#aeaac0]/20 rounded-[10px] p-[30px]"
+                >
+                  <div className="w-9 h-9 rounded-[3px] border border-[#aeaac0]/25 bg-[#0d0d12] flex items-center justify-center text-[#ab8ff1] mb-6">
+                    <IconComp className="w-4 h-4" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-display-grotesk font-medium text-[26px] leading-[1] tracking-[-0.03em] text-[#dad7de] mb-3">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-[15px] leading-[1.4] tracking-[-0.01em] text-[#8b8e9c]">
+                    {benefit.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* CTA Section */}
-      <div className="mt-24 text-center">
-        <h2 className="text-4xl font-bold text-purple-300 drop-shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-          Ready to Begin?
-        </h2>
-        <p className="text-gray-400 mt-3 max-w-xl mx-auto text-lg">
-          Start generating your professional resume with our smart AI Resume Builder.
-        </p>
+      {/* ================= CTA SECTION ================= */}
+      <section className="relative py-[100px] px-5 bg-[#0d0d12]">
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[280px] rounded-full blur-[130px] opacity-25"
+          style={{
+            background: "radial-gradient(circle, rgb(142, 108, 228), rgb(114, 79, 201) 60%, transparent 80%)"
+          }}
+        />
 
-        <button
-          onClick={() => navigate("/generate-resume")}
-          className="mt-6 bg-purple-600 hover:bg-purple-700 transition px-10 py-3 rounded-xl text-lg font-medium shadow-[0_0_15px_rgba(168,85,247,0.6)] hover:shadow-[0_0_25px_rgba(168,85,247,0.8)]"
-        >
-          Get Started
-        </button>
-      </div>
+        <div className="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center">
+          <h2 className="font-display-grotesk font-medium text-[36px] sm:text-[48px] leading-[1] tracking-[-0.04em] text-[#dad7de]">
+            Ready to begin?
+          </h2>
+          <p className="mt-4 text-[18px] leading-[1.4] tracking-[-0.01em] text-[#8b8e9c]">
+            Start generating your professional resume with Quantum Catalyst&apos;s AI Resume Builder.
+          </p>
 
+          <button
+            onClick={() => navigate("/generate-resume")}
+            className="mt-8 inline-flex items-center gap-2 bg-[#dad7de] hover:bg-[#dad7de]/90 text-[#08080a] rounded-[3px] px-[16px] py-[10px] text-[14px] font-medium tracking-[-0.01em] shadow-[0_-1px_0_0_#31313a] transition-opacity"
+          >
+            <span>Get Started</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
